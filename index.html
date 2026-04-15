@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portal académico de la Facultad de Ingeniería de Sistemas - UNCP. Cursos, noticias y recursos para estudiantes."
+    />
+    <meta name="keywords" content="ingeniería de sistemas, UNCP, desarrollo web, facultad" />
+    <meta name="author" content="Facultad de Ingeniería de Sistemas - UNCP" />
+    <meta property="og:title" content="FIS · UNCP — Portal Académico" />
+    <meta property="og:description" content="Portal académico de la Facultad de Ingeniería de Sistemas de la UNCP." />
+    <meta property="og:type" content="website" />
+    <title>FIS · UNCP — Portal Académico</title>
+    <!-- font-display:swap evita FOIT (skill: font-loading) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- skill: skip-links — teclado/lectores de pantalla -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- ============================================================
+         HEADER — Flexbox, sticky
+    ============================================================ -->
+    <header class="site-header" role="banner">
+      <div class="header-inner container">
+        <a href="#inicio" class="logo" aria-label="FIS UNCP — Inicio">
+          <!-- skill: no-emoji-icons → SVG -->
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z" fill="currentColor"/>
+            <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" fill="currentColor" opacity=".6"/>
+          </svg>
+          <span class="logo-text">
+            <strong>FIS</strong>
+            <small>UNCP</small>
+          </span>
+        </a>
+
+        <!-- skill: touch-target-size → botón ≥44×44px -->
+        <button
+          class="nav-toggle"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+            <path class="hamburger-line top" d="M4 6h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path class="hamburger-line mid" d="M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path class="hamburger-line bot" d="M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <nav id="main-nav" class="main-nav" role="navigation" aria-label="Menú principal">
+          <ul role="list">
+            <li><a href="#inicio"   class="nav-link active">Inicio</a></li>
+            <li><a href="#cursos"   class="nav-link">Cursos</a></li>
+            <li><a href="#noticias" class="nav-link">Noticias</a></li>
+            <li><a href="#docentes" class="nav-link">Docentes</a></li>
+            <li><a href="#contacto" class="nav-link">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content"><!-- skill: skip-links target -->
+
+      <!-- ============================================================
+           HERO
+      ============================================================ -->
+      <section id="inicio" class="hero" aria-labelledby="hero-heading">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <p class="hero-eyebrow">
+              <!-- SVG check icon -->
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2 7l4 4 6-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Portal académico 2026
+            </p>
+            <h1 id="hero-heading">
+              Facultad de<br/>
+              <span class="text-accent">Ingeniería de</span><br/>
+              Sistemas
+            </h1>
+            <p class="hero-desc">
+              Formamos ingenieros capaces de diseñar, desarrollar e implementar
+              soluciones tecnológicas que respondan a los retos del mundo digital.
+            </p>
+            <div class="hero-actions">
+              <a href="#cursos" class="btn btn-primary">
+                Ver cursos
+                <!-- skill: icon alignment → SVG alongside text -->
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a href="#contacto" class="btn btn-outline">Contactar</a>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="code-card">
+              <div class="code-card-header">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+                <span class="code-card-title">styles.css</span>
+              </div>
+              <pre class="code-body"><code><span class="c-comment">/* CSS Grid fluido */</span>
+<span class="c-selector">.cards</span> {
+  <span class="c-prop">display</span>: <span class="c-val">grid</span>;
+  <span class="c-prop">grid-template-columns</span>:
+    <span class="c-fn">repeat</span>(
+      auto-fit,
+      <span class="c-fn">minmax</span>(<span class="c-num">250px</span>, <span class="c-num">1fr</span>)
+    );
+  <span class="c-prop">gap</span>: <span class="c-num">1.5rem</span>;
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <a href="#cursos" class="scroll-hint" aria-label="Desplazarse a cursos">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 4v12M4 10l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </section>
+
+      <!-- ============================================================
+           STATS STRIP — Flexbox
+      ============================================================ -->
+      <section class="stats-strip" aria-label="Estadísticas de la facultad">
+        <div class="container">
+          <ul class="stats-list" role="list">
+            <li class="stat-item">
+              <span class="stat-number">1,200+</span>
+              <span class="stat-label">Estudiantes activos</span>
+            </li>
+            <li class="stat-sep" aria-hidden="true"></li>
+            <li class="stat-item">
+              <span class="stat-number">45</span>
+              <span class="stat-label">Docentes especializados</span>
+            </li>
+            <li class="stat-sep" aria-hidden="true"></li>
+            <li class="stat-item">
+              <span class="stat-number">98%</span>
+              <span class="stat-label">Empleabilidad egresados</span>
+            </li>
+            <li class="stat-sep" aria-hidden="true"></li>
+            <li class="stat-item">
+              <span class="stat-number">30+</span>
+              <span class="stat-label">Años de trayectoria</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           CURSOS — CSS Grid auto-fit / minmax
+      ============================================================ -->
+      <section id="cursos" class="section" aria-labelledby="cursos-heading">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-eyebrow">Oferta académica</p>
+            <h2 id="cursos-heading">Cursos del Semestre</h2>
+            <p class="section-desc">Explora los cursos disponibles para el ciclo vigente</p>
+          </header>
+
+          <!-- skill: no-emoji-icons → SVG icons en cards -->
+          <div class="cards-grid" role="list">
+
+            <article class="card" role="listitem" tabindex="0">
+              <div class="card-icon-wrap card-icon--blue">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                  <path d="M3 9h18M9 21V9" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">IS093A &bull; 3er ciclo &bull; 4 créditos</div>
+                <h3 class="card-title">Desarrollo Web Frontend</h3>
+                <p class="card-text">HTML5, CSS3, Flexbox, Grid, diseño responsivo y buenas prácticas de SEO.</p>
+              </div>
+              <a href="#" class="card-link" aria-label="Ver syllabus de Desarrollo Web Frontend">
+                Ver syllabus
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </article>
+
+            <article class="card" role="listitem" tabindex="0">
+              <div class="card-icon-wrap card-icon--violet">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" stroke="currentColor" stroke-width="2"/>
+                  <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5" stroke="currentColor" stroke-width="2"/>
+                  <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">IS045B &bull; 4to ciclo &bull; 4 créditos</div>
+                <h3 class="card-title">Base de Datos II</h3>
+                <p class="card-text">Diseño avanzado de BD, normalización, SQL procedural, índices y optimización.</p>
+              </div>
+              <a href="#" class="card-link" aria-label="Ver syllabus de Base de Datos II">
+                Ver syllabus
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </article>
+
+            <article class="card" role="listitem" tabindex="0">
+              <div class="card-icon-wrap card-icon--red">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">IS078C &bull; 6to ciclo &bull; 3 créditos</div>
+                <h3 class="card-title">Seguridad Informática</h3>
+                <p class="card-text">Criptografía, gestión de riesgos, protocolos de red y respuesta a incidentes.</p>
+              </div>
+              <a href="#" class="card-link" aria-label="Ver syllabus de Seguridad Informática">
+                Ver syllabus
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </article>
+
+            <article class="card" role="listitem" tabindex="0">
+              <div class="card-icon-wrap card-icon--amber">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                  <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">IS091D &bull; 7mo ciclo &bull; 4 créditos</div>
+                <h3 class="card-title">Inteligencia Artificial</h3>
+                <p class="card-text">Algoritmos de búsqueda, aprendizaje automático, redes neuronales y NLP.</p>
+              </div>
+              <a href="#" class="card-link" aria-label="Ver syllabus de Inteligencia Artificial">
+                Ver syllabus
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </article>
+
+            <article class="card" role="listitem" tabindex="0">
+              <div class="card-icon-wrap card-icon--cyan">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">IS102E &bull; 8vo ciclo &bull; 3 créditos</div>
+                <h3 class="card-title">Computación en la Nube</h3>
+                <p class="card-text">Servicios AWS/Azure, contenedores Docker, orquestación Kubernetes y CI/CD.</p>
+              </div>
+              <a href="#" class="card-link" aria-label="Ver syllabus de Computación en la Nube">
+                Ver syllabus
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </article>
+
+            <article class="card" role="listitem" tabindex="0">
+              <div class="card-icon-wrap card-icon--green">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="5" y="2" width="14" height="20" rx="2" stroke="currentColor" stroke-width="2"/>
+                  <path d="M9 7h6M9 11h6M9 15h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="card-body">
+                <div class="card-meta">IS110F &bull; 9no ciclo &bull; 4 créditos</div>
+                <h3 class="card-title">Desarrollo Móvil</h3>
+                <p class="card-text">Apps nativas y multiplataforma con React Native, Flutter y publicación en stores.</p>
+              </div>
+              <a href="#" class="card-link" aria-label="Ver syllabus de Desarrollo Móvil">
+                Ver syllabus
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           NOTICIAS — Grid asimétrico
+      ============================================================ -->
+      <section id="noticias" class="section section-tinted" aria-labelledby="noticias-heading">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-eyebrow">Novedades</p>
+            <h2 id="noticias-heading">Últimas Noticias</h2>
+            <p class="section-desc">Eventos, anuncios y novedades de la facultad</p>
+          </header>
+
+          <div class="news-grid">
+            <article class="news-card news-featured">
+              <span class="news-badge">Destacado</span>
+              <time datetime="2026-04-10" class="news-date">10 de abril, 2026</time>
+              <h3>Hackathon Regional de Innovación Tecnológica 2026</h3>
+              <p>La FIS organiza la 5ª edición con premios en efectivo y mentoría de empresas tecnológicas. Inscripciones abiertas hasta el 25 de abril.</p>
+              <a href="#" class="btn btn-white">Leer más</a>
+            </article>
+
+            <article class="news-card">
+              <time datetime="2026-04-08" class="news-date">08 de abril, 2026</time>
+              <h3>Nuevo laboratorio de Ciberseguridad</h3>
+              <p>La facultad inaugura el Laboratorio de Ciberseguridad con hardware especializado para prácticas.</p>
+              <a href="#" class="news-link">
+                Leer más
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </article>
+
+            <article class="news-card">
+              <time datetime="2026-04-05" class="news-date">05 de abril, 2026</time>
+              <h3>Convenio con empresa local de software</h3>
+              <p>Acuerdo para prácticas preprofesionales remuneradas a partir del 5to ciclo de estudios.</p>
+              <a href="#" class="news-link">
+                Leer más
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </article>
+
+            <article class="news-card">
+              <time datetime="2026-04-01" class="news-date">01 de abril, 2026</time>
+              <h3>Resultados del examen de admisión 2026-I</h3>
+              <p>Se publicaron los resultados con 120 nuevos ingresantes. Bienvenidos a la familia FIS-UNCP.</p>
+              <a href="#" class="news-link">
+                Leer más
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           CONTACTO
+      ============================================================ -->
+      <section id="contacto" class="section" aria-labelledby="contacto-heading">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-eyebrow">Ponte en contacto</p>
+            <h2 id="contacto-heading">Contacto</h2>
+            <p class="section-desc">Escríbenos o visítanos en el campus universitario</p>
+          </header>
+
+          <div class="contact-layout">
+            <address class="contact-info" aria-label="Información de contacto">
+              <div class="contact-block">
+                <div class="contact-icon-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" fill="currentColor"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="contact-label">Dirección</p>
+                  <p>Av. Mariscal Castilla Nº 3909<br/>El Tambo, Huancayo, Junín</p>
+                </div>
+              </div>
+
+              <div class="contact-block">
+                <div class="contact-icon-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z" fill="currentColor"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="contact-label">Teléfono</p>
+                  <p><a href="tel:+5164481060">(064) 481-060</a></p>
+                </div>
+              </div>
+
+              <div class="contact-block">
+                <div class="contact-icon-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2z" stroke="currentColor" stroke-width="2"/>
+                    <path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="contact-label">Correo</p>
+                  <p><a href="mailto:fis@uncp.edu.pe">fis@uncp.edu.pe</a></p>
+                </div>
+              </div>
+
+              <div class="contact-block">
+                <div class="contact-icon-wrap">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                    <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <p class="contact-label">Horario de atención</p>
+                  <p>Lunes a viernes: 8:00 am – 6:00 pm</p>
+                </div>
+              </div>
+            </address>
+
+            <!-- skill: input-labels, required-indicators, input-type-keyboard -->
+            <form class="contact-form" action="#" method="post" novalidate aria-label="Formulario de contacto">
+              <div class="form-group">
+                <label for="nombre">
+                  Nombre completo
+                  <span class="required" aria-label="obligatorio">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  placeholder="Tu nombre completo"
+                  required
+                  autocomplete="name"
+                  aria-required="true"
+                />
+              </div>
+              <div class="form-group">
+                <label for="email">
+                  Correo electrónico
+                  <span class="required" aria-label="obligatorio">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="tu@correo.com"
+                  required
+                  autocomplete="email"
+                  aria-required="true"
+                />
+              </div>
+              <div class="form-group">
+                <label for="asunto">Asunto</label>
+                <input
+                  type="text"
+                  id="asunto"
+                  name="asunto"
+                  placeholder="¿En qué podemos ayudarte?"
+                  autocomplete="off"
+                />
+              </div>
+              <div class="form-group">
+                <label for="mensaje">
+                  Mensaje
+                  <span class="required" aria-label="obligatorio">*</span>
+                </label>
+                <textarea
+                  id="mensaje"
+                  name="mensaje"
+                  rows="4"
+                  placeholder="Escribe tu consulta aquí..."
+                  required
+                  aria-required="true"
+                ></textarea>
+              </div>
+              <p class="form-hint">Los campos marcados con <span aria-hidden="true">*</span> son obligatorios.</p>
+              <button type="submit" class="btn btn-primary btn-full">
+                Enviar mensaje
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M1 8h14M8 2l7 6-7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================================================
+         FOOTER
+    ============================================================ -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z" fill="currentColor"/>
+            <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z" fill="currentColor" opacity=".5"/>
+          </svg>
+          <div>
+            <strong>FIS · UNCP</strong>
+            <p>Facultad de Ingeniería de Sistemas</p>
+          </div>
+        </div>
+
+        <nav aria-label="Redes sociales y enlaces">
+          <ul class="footer-links" role="list">
+            <li>
+              <a href="#" aria-label="Facebook de FIS UNCP">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+                Facebook
+              </a>
+            </li>
+            <li>
+              <a href="#" aria-label="Instagram de FIS UNCP">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a href="#" aria-label="GitHub de FIS UNCP">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+                GitHub
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <p class="footer-copy">
+          <small>&copy; 2026 Universidad Nacional del Centro del Perú. Todos los derechos reservados.</small>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      // skill: touch-action: manipulation → ya en CSS
+      // Hamburger menu accesible
+      const toggle = document.querySelector('.nav-toggle');
+      const nav    = document.getElementById('main-nav');
+
+      toggle.addEventListener('click', () => {
+        const open = nav.classList.toggle('is-open');
+        toggle.setAttribute('aria-expanded', open);
+        toggle.classList.toggle('is-active', open);
+      });
+
+      nav.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          nav.classList.remove('is-open');
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.classList.remove('is-active');
+        });
+      });
+
+      // skill: nav-state-active — resaltar enlace activo según scroll
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach(l => l.classList.remove('active'));
+            const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+            if (active) active.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-50% 0px -50% 0px' });
+
+      sections.forEach(s => observer.observe(s));
+    </script>
+  </body>
+</html>
